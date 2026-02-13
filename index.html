@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="robots" content="noindex, nofollow">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+        iframe { width: 100%; height: 100%; border: none; display: none; }
+        iframe.active { display: block; }
+    </style>
+<style>
+  .iframe-container {
+    width: 100%;      /* 表示したい幅 */
+    height: 100%;
+    overflow: hidden; /* はみ出た部分（メニュー）を隠す */
+    position: relative;
+  }
+
+  .iframe-container iframe {
+    position: absolute;
+    left: -175px;     /* メニューの横幅分だけ左にずらす */
+    top:-64px;
+width: calc(100% + 200px); /* ずらした分、幅を広げる */
+    height:  calc(100% + 64px);
+    border: none;
+  }
+</style>
+</head>
+<body>
+<div class="iframe-container">
+    <iframe src="https://www.mentimeter.com/app/presentation/alreshd5yhn7o1j175fwk1gvfnhedij8/present?question=2j95x36o8177" class="active"></iframe>
+    <iframe src="https://www.mentimeter.com/app/presentation/alreshd5yhn7o1j175fwk1gvfnhedij8/present?question=ged5yx4jeq9u"></iframe>
+    <iframe src="https://www.mentimeter.com/app/presentation/alreshd5yhn7o1j175fwk1gvfnhedij8/present?question=ke8kyszsyfjp"></iframe>
+    <iframe src="https://www.mentimeter.com/app/presentation/alreshd5yhn7o1j175fwk1gvfnhedij8/present?question=mpe7rp6m7f5s"></iframe>
+    <iframe src="https://www.mentimeter.com/app/presentation/alreshd5yhn7o1j175fwk1gvfnhedij8/present?question=18ceoo9dgbkf"></iframe> </div>
+
+    <script>
+        const iframes = document.querySelectorAll('iframe');
+        let currentIndex = 0;
+        const displayTime = 5000; // 切り替え時間（ミリ秒）。10000 = 10秒
+
+        setInterval(() => {
+            iframes[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + 1) % iframes.length;
+            iframes[currentIndex].classList.add('active');
+            // リロードして最新の結果を反映させたい場合は以下を有効にする
+            // iframes[currentIndex].src = iframes[currentIndex].src;
+        }, displayTime);
+    </script>
+</body>
+</html>
